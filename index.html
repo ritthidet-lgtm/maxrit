@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>AR Dragon Battle - Hiro Marker</title>
+    <!-- โหลด A-Frame และ AR.js -->
+    <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    
+    <style>
+      /* จัดสไตล์ปุ่ม RUN ให้อยู่ด้านบนของหน้าจอ */
+      #run-btn {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 15px 40px;
+        font-size: 22px;
+        font-weight: bold;
+        color: #fff;
+        background: linear-gradient(135deg, #ff416c, #ff4b2b);
+        border: none;
+        border-radius: 50px;
+        box-shadow: 0 4px 15px rgba(255, 75, 43, 0.5);
+        cursor: pointer;
+        z-index: 999;
+        transition: all 0.2s ease;
+      }
+      #run-btn:active {
+        transform: translateX(-50%) scale(0.95);
+      }
+    </style>
+  </head>
+
+  <body style="margin: 0px; overflow: hidden;">
+    <!-- ปุ่ม RUN -->
+    <button id="run-btn">RUN</button>
+
+    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+      <a-assets>
+        <!-- ผสม Texture สำหรับอนุภาคเอฟเฟกต์ไฟ -->
+        <img id="fire-texture" src="https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/sprites/spark1.png">
+      </a-assets>
+
+      <!-- ตรวจจับ Hiro Marker -->
+      <a-marker preset="hiro">
+        
+        <!-- ================= มังกรตัวที่ 1: สีดำ (อยู่ฝั่งซ้าย) ================= -->
+        <a-entity id="black-dragon" position="-0.8 1 0" rotation="0 90 0">
+          <!-- การเคลื่นไหวขยับขึ้นลง (จำลองการบิน) -->
+          <a-entity animation="property: position; to: 0 0.15 0; dir: alternate; dur: 1200; loop: true; easing: easeInOutSine">
+            
+            <!-- ร่างกายมังกร (สีดำ) -->
+            <a-cone color="#1a1a1a" radius-bottom="0.25" radius-top="0.05" height="0.8" rotation="90 0 0"></a-cone>
+            
+            <!-- หัวมังกร -->
+            <a-sphere color="#2c2c2c" position="0 0 -0.45" radius="0.18">
+              <!-- ตา -->
+              <a-sphere color="#ff3300" position="0.08 0.08 -0.1" radius="0.04"></a-sphere>
+              <a-sphere color="#ff3300" position="-0.08 0.08 -0.1" radius="0.04"></a-sphere>
+            </a-sphere>
+
+            <!-- ปีกซ้าย/ขวา (ขยับพือปีก) -->
+            <a-box color="#111111" position="0.25 0.05 -0.1" depth="0.4" height="0.02" width="0.5"
+                   animation="property: rotation; to: 0 0 30; dir: alternate; dur: 600; loop: true; easing: easeInOutQuad"></a-box>
+            <a-box color="#111111" position="-0.25 0.05 -0.1" depth="0.4" height="0.02" width="0.5"
+                   animation="property: rotation; to: 0 0 -30; dir: alternate; dur: 600; loop: true; easing: easeInOutQuad"></a-box>
+
+            <!-- เอฟเฟกต์ไฟของมังกรดำ (พ่นไปทางขวาหาตัวสีทอง) -->
+            <a-entity id="fire-black" position="0 0 -0.6" visible="false">
+              <a-cone color="#ff4500" radius-bottom="0.2" radius-top="0.01" height="1.2" rotation="-90 0 0" position="0 0 -0.6" opacity="0.85"
+                      animation="property: scale; to: 1.2 1.3 1.2; dir: alternate; dur: 100; loop: true"></a-cone>
+              <a-cone color="#ffcc00" radius-bottom="0.1" radius-top="0.01" height="0.9" rotation="-90 0 0" position="0 0 -0.45" opacity="0.9"
+                      animation="property: scale; to: 1.3 1.1 1.3; dir: alternate; dur: 80; loop: true"></a-cone>
+            </a-entity>
+
+          </a-entity>
+        </a-entity>
+
+
+        <!-- ================= มังกรตัวที่ 2: สีทอง (อยู่ฝั่งขวา) ================= -->
+        <a-entity id="gold-dragon" position="0.8 1 0" rotation="0 -90 0">
+          <!-- การเคลื่นไหวขยับขึ้นลง (จำลองการบิน) -->
+          <a-entity animation="property: position; to: 0 -0.15 0; dir: alternate; dur: 1400; loop: true; easing: easeInOutSine">
+            
+            <!-- ร่างกายมังกร (สีทอง) -->
+            <a-cone color="#d4af37" radius-bottom="0.25" radius-top="0.05" height="0.8" rotation="90 0 0" metalness="0.5"></a-cone>
+            
+            <!-- หัวมังกร -->
+            <a-sphere color="#ffd700" position="0 0 -0.45" radius="0.18" metalness="0.3">
+              <!-- ตา -->
+              <a-sphere color="#00ffff" position="0.08 0.08 -0.1" radius="0.04"></a-sphere>
+              <a-sphere color="#00ffff" position="-0.08 0.08 -0.1" radius="0.04"></a-sphere>
+            </a-sphere>
+
+            <!-- ปีกซ้าย/ขวา (ขยับพือปีก) -->
+            <a-box color="#b8860b" position="0.25 0.05 -0.1" depth="0.4" height="0.02" width="0.5"
+                   animation="property: rotation; to: 0 0 30; dir: alternate; dur: 500; loop: true; easing: easeInOutQuad"></a-box>
+            <a-box color="#b8860b" position="-0.25 0.05 -0.1" depth="0.4" height="0.02" width="0.5"
+                   animation="property: rotation; to: 0 0 -30; dir: alternate; dur: 500; loop: true; easing: easeInOutQuad"></a-box>
+
+            <!-- เอฟเฟกต์ไฟของมังกรทอง (พ่นไปทางซ้ายหาตัวสีดำ) -->
+            <a-entity id="fire-gold" position="0 0 -0.6" visible="false">
+              <a-cone color="#ff1493" radius-bottom="0.2" radius-top="0.01" height="1.2" rotation="-90 0 0" position="0 0 -0.6" opacity="0.85"
+                      animation="property: scale; to: 1.2 1.3 1.2; dir: alternate; dur: 90; loop: true"></a-cone>
+              <a-cone color="#ff8c00" radius-bottom="0.1" radius-top="0.01" height="0.9" rotation="-90 0 0" position="0 0 -0.45" opacity="0.9"
+                      animation="property: scale; to: 1.3 1.1 1.3; dir: alternate; dur: 70; loop: true"></a-cone>
+            </a-entity>
+
+          </a-entity>
+        </a-entity>
+
+        <!-- แสงสว่างในฉาก -->
+        <a-light type="ambient" intensity="0.8"></a-light>
+        <a-light type="directional" position="1 2 1" intensity="0.6"></a-light>
+
+      </a-marker>
+
+      <a-entity camera></a-entity>
+    </a-scene>
+
+    <!-- JavaScript สลับสถานะพ่นไฟเมื่อกดปุ่ม -->
+    <script>
+      const runBtn = document.getElementById('run-btn');
+      const fireBlack = document.getElementById('fire-black');
+      const fireGold = document.getElementById('fire-gold');
+      
+      let isBreathingFire = false;
+
+      runBtn.addEventListener('click', () => {
+        isBreathingFire = !isBreathingFire;
+
+        // เปิด/ปิด การแสดงผลเปลวไฟ
+        fireBlack.setAttribute('visible', isBreathingFire);
+        fireGold.setAttribute('visible', isBreathingFire);
+
+        // เปลี่ยนข้อความบนปุ่ม
+        if (isBreathingFire) {
+          runBtn.textContent = 'STOP';
+          runBtn.style.background = 'linear-gradient(135deg, #4ac29a, #bdfff3)';
+          runBtn.style.color = '#333';
+        } else {
+          runBtn.textContent = 'RUN';
+          runBtn.style.background = 'linear-gradient(135deg, #ff416c, #ff4b2b)';
+          runBtn.style.color = '#fff';
+        }
+      });
+    </script>
+  </body>
+</html>
